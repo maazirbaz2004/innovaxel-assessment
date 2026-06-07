@@ -1,0 +1,22 @@
+CREATE TABLE Events
+(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT UNIQUE NOT NULL,
+    total_seats INTEGER NOT NULL CHECK(total_seats > 0),
+    available_seats INTEGER NOT NULL CHECK(available_seats >= 0 AND available_seats <= total_seats),
+    event_date TEXT NOT NULL
+);
+
+CREATE TABLE Registrations
+(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_name TEXT NOT NULL,
+    event_id INTEGER NOT NULL,
+    registered_at TEXT NOT NULL,
+    status TEXT NOT NULL CHECK(status IN ('ACTIVE', 'CANCELLED')),
+    FOREIGN KEY(event_id) REFERENCES Events(id)
+);
+
+CREATE UNIQUE INDEX unique_active_registration
+ON Registrations(user_name, event_id)
+WHERE status = 'ACTIVE';
